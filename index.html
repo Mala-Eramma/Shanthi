@@ -1,0 +1,1590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b2b">
+<title>Happy Birthday Shanthi ✨</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink:#ff7eb6;
+    --gold:#ffd477;
+    --cream:#fff4e8;
+    --ink:#160b2b;
+}
+
+* {box-sizing:border-box;}
+
+html,body {
+    margin:0;
+    width:100%;
+    min-height:100%;
+    font-family:'DM Sans',sans-serif;
+}
+
+body {
+    background:var(--ink);
+    color:var(--cream);
+    overflow:hidden;
+}
+
+button {
+    font:inherit;
+    cursor:pointer;
+    border:0;
+}
+
+/* BACKGROUND VIDEO */
+
+#stars {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    background:var(--ink);
+}
+
+.birthday-bg-video {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    z-index:0;
+}
+
+.video-shade {
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:rgba(16,8,25,.55);
+    pointer-events:none;
+}
+
+#starfield,#fireworks {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+#starfield {z-index:1;}
+#fireworks {z-index:8;}
+
+/* CURTAINS */
+
+.stage-curtains {
+    position:fixed;
+    inset:0;
+    z-index:50;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.curtain {
+    position:absolute;
+    top:0;
+    width:52%;
+    height:100%;
+    background:repeating-linear-gradient(
+        90deg,#310820 0px,#68133f 30px,
+        #3b0b2c 60px,#771b49 90px
+    );
+    box-shadow:inset 0 0 60px #000a;
+    transition:transform 1.05s cubic-bezier(.77,0,.18,1);
+}
+
+.curtain-left {
+    left:0;
+    transform:translateX(-105%);
+    border-right:5px solid #b98c4a;
+}
+
+.curtain-right {
+    right:0;
+    transform:translateX(105%);
+    border-left:5px solid #b98c4a;
+}
+
+.curtain-center {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    font-size:3rem;
+    transition:transform .4s ease;
+}
+
+.stage-curtains.closed .curtain-left,
+.stage-curtains.closed .curtain-right {
+    transform:translateX(0);
+}
+
+.stage-curtains.closed .curtain-center {
+    transform:translate(-50%,-50%) scale(1);
+}
+
+/* SLIDE DECK */
+
+.deck {
+    position:relative;
+    z-index:2;
+    height:100vh;
+    height:100svh;
+    width:100%;
+    overflow:hidden;
+    perspective:1800px;
+    transform-style:preserve-3d;
+}
+
+.slide {
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    padding:30px 25px 95px;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    overflow-y:auto;
+    overflow-x:hidden;
+    transform:rotateY(90deg) scale(.88);
+    transform-origin:right center;
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    filter:brightness(.35);
+}
+
+.slide.active {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    animation:pageUnfoldOpen 1.05s cubic-bezier(.2,.75,.2,1) both;
+}
+
+.slide.leaving {
+    opacity:1;
+    visibility:visible;
+    pointer-events:none;
+    transform-origin:left center;
+    animation:pageFoldClose .78s cubic-bezier(.65,0,.35,1) forwards;
+}
+
+@keyframes pageFoldClose {
+    0% {opacity:1;transform:rotateY(0) scale(1);filter:brightness(1);}
+    25% {opacity:1;transform:rotateY(-25deg) scale(.98);filter:brightness(.85);}
+    60% {opacity:.85;transform:rotateY(-65deg) scale(.93);filter:brightness(.55);}
+    100% {opacity:0;transform:rotateY(-100deg) scale(.85);filter:brightness(.2);}
+}
+
+@keyframes pageUnfoldOpen {
+    0% {opacity:0;transform:rotateY(100deg) scale(.85);filter:brightness(.25);}
+    35% {opacity:.8;transform:rotateY(45deg) scale(.92);filter:brightness(.6);}
+    70% {opacity:1;transform:rotateY(-8deg) scale(1.01);filter:brightness(.9);}
+    100% {opacity:1;transform:rotateY(0) scale(1);filter:brightness(1);}
+}
+
+.slide.leaving::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(90deg,transparent 45%,#0005 70%,#000b 100%);
+    opacity:0;
+    animation:foldShadow .78s ease forwards;
+}
+
+@keyframes foldShadow {
+    0% {opacity:0;}
+    45% {opacity:.45;}
+    100% {opacity:1;}
+}
+
+/* CONTENT */
+
+.content {
+    width:min(1250px,100%);
+    margin:auto;
+    text-align:center;
+    position:relative;
+}
+
+.slide.active .content {
+    animation:contentReveal .8s ease .4s both;
+}
+
+@keyframes contentReveal {
+    from {opacity:0;transform:translateY(28px) scale(.97);}
+    to {opacity:1;transform:translateY(0) scale(1);}
+}
+
+/* TEXT */
+
+.eyebrow {
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-size:.72rem;
+    font-weight:700;
+}
+
+h1,h2 {
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+    line-height:1.08;
+    margin:16px 0;
+}
+
+h1 {font-size:clamp(2.7rem,7vw,6.4rem);}
+h2 {font-size:clamp(2.2rem,5vw,4.5rem);}
+
+p {
+    line-height:1.8;
+    color:#f3dfee;
+    font-size:clamp(.98rem,1.5vw,1.15rem);
+}
+
+.gradient {
+    background:linear-gradient(90deg,#fff2c8,#ff8fbe,#c5a7ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.small {
+    font-size:.86rem;
+    color:#d9c5df;
+}
+
+/* BUTTONS */
+
+.btn {
+    padding:14px 24px;
+    border-radius:999px;
+    background:linear-gradient(100deg,#ff79b7,#ffbf72);
+    color:#32102f;
+    font-weight:700;
+    box-shadow:0 8px 30px #ff79b744;
+    transition:transform .3s ease;
+}
+
+.btn:hover {transform:translateY(-4px) scale(1.04);}
+
+.btn:disabled {
+    opacity:.6;
+    cursor:wait;
+}
+
+.btn.ghost {
+    background:#ffffff12;
+    color:var(--cream);
+    border:1px solid #ffffff44;
+    box-shadow:none;
+}
+
+/* 3D BIRTHDAY GIFT BOX */
+
+.gift-scene {
+    width:230px;
+    height:215px;
+    margin:12px auto 18px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    perspective:900px;
+}
+
+.gift-box {
+    width:140px;
+    height:125px;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:giftFloat 3.2s ease-in-out infinite;
+}
+
+.gift-body {
+    position:absolute;
+    bottom:0;
+    left:7px;
+    width:126px;
+    height:88px;
+    border-radius:5px 5px 12px 12px;
+    background:linear-gradient(120deg,#ffb3d5 0%,#f36da9 48%,#c83f83 100%);
+    box-shadow:0 17px 28px #0006;
+    overflow:hidden;
+}
+
+.gift-body::before {
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:0;
+    height:12px;
+    background:#ffdaea;
+    opacity:.8;
+}
+
+.gift-ribbon {
+    position:absolute;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+    width:25px;
+    height:100%;
+    background:linear-gradient(90deg,#d8a43e,#fff0a8,#d9a63d);
+}
+
+.gift-ribbon::after {
+    content:"";
+    position:absolute;
+    left:-50px;
+    top:37px;
+    width:125px;
+    height:13px;
+    background:linear-gradient(90deg,#d8a43e,#fff0a8,#d9a63d);
+}
+
+.gift-lid {
+    position:absolute;
+    z-index:3;
+    top:20px;
+    left:0;
+    width:140px;
+    height:31px;
+    border-radius:6px;
+    background:linear-gradient(135deg,#ffd6e8,#f58dbb 60%,#db6099);
+    box-shadow:0 7px 12px #0004;
+    transform-origin:left bottom;
+    transition:transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-lid::before {
+    content:"";
+    position:absolute;
+    left:58px;
+    top:0;
+    width:24px;
+    height:100%;
+    background:linear-gradient(90deg,#d8a43e,#fff0a8,#d9a63d);
+}
+
+.gift-bow {
+    position:absolute;
+    top:-24px;
+    left:49px;
+    width:42px;
+    height:25px;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+    content:"";
+    position:absolute;
+    width:23px;
+    height:17px;
+    border:7px solid #f8d477;
+    border-radius:50% 50% 0 50%;
+}
+
+.gift-bow::before {
+    left:-3px;
+    transform:rotate(25deg);
+}
+
+.gift-bow::after {
+    right:-3px;
+    transform:rotate(65deg) scaleX(-1);
+}
+
+.gift-sparkle {
+    position:absolute;
+    color:#ffe6a0;
+    font-size:23px;
+    pointer-events:none;
+    animation:giftSparkle 2.5s ease-in-out infinite;
+}
+
+.sparkle-one {top:16px;left:27px;}
+.sparkle-two {top:62px;right:16px;animation-delay:.5s;}
+.sparkle-three {bottom:25px;left:16px;color:#ff9fcf;animation-delay:1s;}
+.sparkle-four {bottom:15px;right:28px;animation-delay:1.4s;}
+
+@keyframes giftFloat {
+    0%,100% {transform:translateY(0) rotate(-2deg);}
+    50% {transform:translateY(-12px) rotate(2deg);}
+}
+
+@keyframes giftSparkle {
+    0%,100% {opacity:.35;transform:translateY(5px) scale(.8);}
+    50% {opacity:1;transform:translateY(-9px) scale(1.2);}
+}
+
+/* GIFT OPENING */
+
+.gift-scene.opening .gift-lid {
+    transform:translate(-13px,-68px) rotate(-28deg);
+}
+
+.gift-scene.opening .gift-box {
+    animation:giftCelebrate .7s ease-in-out;
+}
+
+@keyframes giftCelebrate {
+    0% {transform:translateY(0) scale(1);}
+    45% {transform:translateY(-16px) scale(1.08);}
+    100% {transform:translateY(0) scale(1);}
+}
+
+.gift-scene.opening .gift-sparkle {
+    animation:giftBurst .8s ease-out both;
+}
+
+@keyframes giftBurst {
+    0% {opacity:0;transform:scale(.3) translateY(10px);}
+    60% {opacity:1;transform:scale(1.5) translateY(-20px);}
+    100% {opacity:0;transform:scale(.7) translateY(-35px);}
+}
+
+/* COUNTDOWN */
+
+.count {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(7rem,25vw,15rem);
+    line-height:1;
+    color:var(--gold);
+    text-shadow:0 0 35px #ffb54d88;
+    animation:countPulse .8s infinite alternate;
+}
+
+@keyframes countPulse {
+    to {transform:scale(1.1);}
+}
+
+/* CAKE */
+
+.cake-scene {
+    height:210px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    position:relative;
+    margin:20px auto;
+}
+
+.cake {
+    position:relative;
+    width:180px;
+    height:110px;
+    background:linear-gradient(90deg,#b94c83,#ff9cbe,#c35a91);
+    border-radius:15px 15px 22px 22px;
+    box-shadow:0 14px 25px #0005;
+    animation:cakeBounce 2.5s ease-in-out infinite;
+}
+
+@keyframes cakeBounce {
+    50% {transform:translateY(-9px);}
+}
+
+.cake::before {
+    content:"";
+    position:absolute;
+    top:-17px;
+    left:0;
+    width:100%;
+    height:35px;
+    border-radius:50%;
+    background:#ffe1ef;
+}
+
+.cake::after {
+    content:"";
+    position:absolute;
+    top:17px;
+    left:0;
+    width:100%;
+    height:9px;
+    background:#ffd477;
+}
+
+.cake-base {
+    position:absolute;
+    bottom:-15px;
+    left:-12px;
+    width:204px;
+    height:17px;
+    border-radius:50%;
+    background:#e5b5c7;
+}
+
+.candle {
+    position:absolute;
+    z-index:2;
+    top:-63px;
+    left:50%;
+    width:9px;
+    height:48px;
+    transform:translateX(-50%);
+    background:repeating-linear-gradient(45deg,#fff 0 6px,#ff70a9 6px 12px);
+    border-radius:4px;
+}
+
+.flame {
+    position:absolute;
+    top:-24px;
+    left:50%;
+    width:17px;
+    height:24px;
+    transform:translateX(-50%);
+    background:radial-gradient(ellipse at bottom,#fff7a5 0%,#ffb02e 45%,#ff5c31 75%);
+    border-radius:50% 50% 45% 45%;
+    animation:flameDance .25s infinite alternate;
+}
+
+@keyframes flameDance {
+    to {transform:translateX(-50%) rotate(10deg) scale(.85);}
+}
+
+.cake-sparkle {
+    position:absolute;
+    font-size:1.5rem;
+    animation:sparkleFloat 2s ease-in-out infinite;
+}
+
+.cake-sparkle.one {left:calc(50% - 130px);top:30px;}
+.cake-sparkle.two {right:calc(50% - 130px);top:55px;animation-delay:.6s;}
+
+@keyframes sparkleFloat {
+    50% {transform:translateY(-18px) rotate(25deg);opacity:.5;}
+}
+
+/* PHOTO GALLERY */
+
+.photo-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:22px;
+    width:100%;
+    max-width:1200px;
+    margin:30px auto;
+}
+
+.photo {
+    width:100%;
+    height:400px;
+    min-width:0;
+    border:1px solid #ffffff38;
+    border-radius:18px;
+    overflow:hidden;
+    background:linear-gradient(145deg,#58345f,#241b43);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#f6d5ec;
+    position:relative;
+}
+
+.photo img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 1s ease;
+}
+
+.photo:hover img {transform:scale(1.08);}
+.photo span {padding:12px;font-size:.9rem;}
+
+.photo::after {
+    content:"✦";
+    position:absolute;
+    right:12px;
+    top:8px;
+    color:#ffe3a2;
+    pointer-events:none;
+}
+
+.photo-grid .photo {
+    animation:photoCinema 1s ease both;
+}
+
+.photo-grid .photo:nth-child(2) {animation-delay:.2s;}
+.photo-grid .photo:nth-child(3) {animation-delay:.4s;}
+
+@keyframes photoCinema {
+    from {opacity:0;transform:perspective(700px) rotateY(30deg) translateY(60px) scale(.8);}
+    to {opacity:1;transform:perspective(700px) rotateY(0) translateY(0) scale(1);}
+}
+
+/* GALLERY VIDEO */
+
+.gallery-video {
+    display:block;
+    width:100%;
+    max-width:520px;
+    height:320px;
+    object-fit:contain;
+    margin:22px auto;
+    border-radius:20px;
+    border:1px solid #ffffff40;
+    background:#090512;
+    box-shadow:0 20px 70px #0005;
+    animation:videoReveal 1s ease both;
+}
+
+@keyframes videoReveal {
+    from {opacity:0;transform:scale(.7) rotateX(20deg);filter:blur(10px);}
+    to {opacity:1;transform:scale(1);filter:blur(0);}
+}
+
+/* QUIZ */
+
+.game-card {
+    width:100%;
+    max-width:650px;
+    margin:22px auto;
+    padding:30px;
+    border:1px solid #ffffff35;
+    background:#ffffff0d;
+    border-radius:24px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 20px 70px #0003;
+}
+
+.options {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin:20px 0;
+}
+
+.option {
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    color:#fff1fa;
+    background:#ffffff12;
+    border:1px solid #ffffff30;
+    transition:background .2s,transform .2s;
+}
+
+.option:hover {
+    background:#ff80b633;
+    transform:translateY(-2px);
+}
+
+.option.correct {
+    background:#2c9d7866;
+    border-color:#7ce2b9;
+}
+
+.option.wrong {animation:shake .3s;}
+
+@keyframes shake {
+    25% {transform:translateX(-5px);}
+    75% {transform:translateX(5px);}
+}
+
+.progress {
+    height:5px;
+    background:#ffffff20;
+    border-radius:8px;
+    overflow:hidden;
+    margin:18px 0;
+}
+
+.progress>i {
+    display:block;
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#ff7eb6,#ffd477);
+    transition:width .4s;
+}
+
+.hidden {display:none!important;}
+
+/* PERSONAL MESSAGE */
+
+.quote {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.35rem,2.5vw,2rem);
+    line-height:1.55;
+    max-width:760px;
+    margin:24px auto;
+    color:#ffe9f4;
+}
+
+.final-heart {
+    font-size:3.4rem;
+    animation:heartBeat 1.2s infinite;
+}
+
+@keyframes heartBeat {
+    50% {transform:scale(1.2);}
+}
+
+/* NAVIGATION */
+
+.nav {
+    position:fixed;
+    z-index:60;
+    bottom:18px;
+    left:0;
+    right:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+}
+
+.dots {display:flex;gap:6px;align-items:center;}
+
+.dot {
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#ffffff55;
+    transition:width .3s;
+}
+
+.dot.on {
+    width:22px;
+    border-radius:8px;
+    background:var(--gold);
+}
+
+/* PARTICLES */
+
+.cinematic-particle {
+    position:fixed;
+    z-index:4;
+    pointer-events:none;
+    bottom:-30px;
+    animation:particleRise linear forwards;
+}
+
+@keyframes particleRise {
+    0% {opacity:0;transform:translateY(0) rotate(0);}
+    15% {opacity:1;}
+    100% {opacity:0;transform:translateY(-110vh) rotate(500deg);}
+}
+
+.confetti {
+    position:fixed;
+    z-index:7;
+    top:-20px;
+    pointer-events:none;
+    animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {transform:translateY(110vh) rotate(800deg);opacity:0;}
+}
+
+/* TABLET */
+
+@media(min-width:601px) and (max-width:900px) {
+    .slide {padding:25px 20px 90px;}
+    .photo-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .photo {height:350px;}
+    .gallery-video {max-width:480px;height:300px;}
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .slide {padding:22px 12px 85px;}
+    .content {width:100%;}
+    h1 {font-size:clamp(2.2rem,10vw,3.5rem);}
+    h2 {font-size:clamp(1.8rem,8vw,2.8rem);}
+    p {font-size:15px;line-height:1.7;}
+    .eyebrow {font-size:.65rem;letter-spacing:.18em;}
+    .gift-scene {
+        width:190px;
+        height:185px;
+        margin:5px auto 12px;
+        transform:scale(.9);
+    }
+    .photo-grid {grid-template-columns:1fr;gap:18px;}
+    .photo {height:450px;}
+    .gallery-video {height:300px;}
+    .game-card {padding:20px 14px;}
+    .options {grid-template-columns:1fr;}
+    .option {min-height:46px;}
+    .quote {font-size:1.2rem;}
+    .btn {padding:12px 18px;font-size:14px;}
+    .nav {bottom:12px;}
+    .curtain {width:54%;}
+}
+
+@media(max-width:380px) {
+    .photo {height:350px;}
+    .gallery-video {height:240px;}
+    .count {font-size:7rem;}
+    .gift-scene {
+        transform:scale(.8);
+        margin:0 auto 5px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO PLAYLIST -->
+
+<div id="stars">
+    <video id="birthdayBackground"
+           class="birthday-bg-video"
+           autoplay
+           muted
+           playsinline
+           preload="auto"></video>
+    <div class="video-shade"></div>
+</div>
+
+<canvas id="starfield"></canvas>
+<canvas id="fireworks"></canvas>
+
+<!-- CURTAINS -->
+
+<div class="stage-curtains" id="stageCurtains">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    <div class="curtain-center">✨</div>
+</div>
+
+<main class="deck">
+
+<!-- SLIDE 1 -->
+
+<section class="slide active" id="s0">
+    <div class="content">
+
+        <div class="eyebrow">A little surprise is waiting for you</div>
+
+        <div class="gift-scene" id="giftScene">
+            <div class="gift-box">
+
+                <div class="gift-lid">
+                    <div class="gift-bow"></div>
+                </div>
+
+                <div class="gift-body">
+                    <div class="gift-ribbon"></div>
+                </div>
+
+            </div>
+
+            <div class="gift-sparkle sparkle-one">✦</div>
+            <div class="gift-sparkle sparkle-two">✧</div>
+            <div class="gift-sparkle sparkle-three">♥</div>
+            <div class="gift-sparkle sparkle-four">✦</div>
+        </div>
+
+        <h1 class="gradient">Hey, Shanthi!</h1>
+
+        <p>Shanthi, ready aa? Nee kosam oka chinna surprise waiting! 💖</p>
+
+        <button class="btn" id="startButton" onclick="beginCountdown()">
+            Start the surprise ✨
+        </button>
+
+        <p class="small">Turn your volume up for the full experience ♡</p>
+
+    </div>
+</section>
+
+<!-- SLIDE 2 -->
+
+<section class="slide" id="s1">
+    <div class="content">
+        <div class="eyebrow">The magic begins in</div>
+        <div class="count" id="count">5</div>
+        <p>Make a wish… something wonderful is coming!</p>
+    </div>
+</section>
+
+<!-- SLIDE 3 -->
+
+<section class="slide" id="s2">
+    <div class="content">
+        <div class="eyebrow">Boom! It's celebration time</div>
+
+        <h1 class="gradient">Happy Birthday, Shanthi! 🎉</h1>
+
+        <p>
+            Nee smile kanna bright ga fireworks kuda undavu! 😂
+            May your day sparkle always.
+        </p>
+
+        <div class="cake-scene">
+            <span class="cake-sparkle one">✨</span>
+            <span class="cake-sparkle two">⭐</span>
+
+            <div class="cake">
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+                <div class="cake-base"></div>
+            </div>
+        </div>
+
+        <div style="font-size:clamp(2rem,7vw,4rem);letter-spacing:.18em">
+            🎆 ✨ 🎇
+        </div>
+
+        <button class="btn" onclick="go(3)">Let the memories roll →</button>
+    </div>
+</section>
+
+<!-- SLIDE 4 -->
+
+<section class="slide" id="s3">
+    <div class="content">
+        <div class="eyebrow">Shanthi's special memories</div>
+
+        <h2 class="gradient">Our little memory lane</h2>
+
+        <p>Prathi photo oka memory… konni cute, konni funny, anni precious! ❤️</p>
+
+        <div class="photo-grid" id="photoGrid">
+            <div class="photo">
+                <span>📸 Add photo 1<br><small>assets/photo1.jpg</small></span>
+            </div>
+
+            <div class="photo">
+                <span>📸 Add photo 2<br><small>assets/photo2.jpg</small></span>
+            </div>
+
+            <div class="photo">
+                <span>📸 Add photo 3<br><small>assets/photo3.jpg</small></span>
+            </div>
+        </div>
+
+        <button class="btn" onclick="go(4)">One more memory →</button>
+    </div>
+</section>
+
+<!-- SLIDE 5 -->
+
+<section class="slide" id="s4">
+    <div class="content">
+        <div class="eyebrow">Memories on repeat</div>
+
+        <h2 class="gradient">Press play & smile</h2>
+
+        <p>Video play cheyyi… navvakunda undagaligithe you win! 😂</p>
+
+        <div id="videoHolder">
+            <div class="photo" style="height:220px;max-width:520px;margin:20px auto">
+                <span>🎬 Add your video as <b>assets/video.mp4</b></span>
+            </div>
+        </div>
+
+        <button class="btn" onclick="go(5)">I have a little game for you →</button>
+    </div>
+</section>
+
+<!-- SLIDE 6 -->
+
+<section class="slide" id="s5">
+    <div class="content">
+        <div class="eyebrow">Before your special message</div>
+
+        <h2 class="gradient">Shanthi's little challenge</h2>
+
+        <p>
+            3 easy clues answer cheyyi. Google vadakudadhu…
+            intlo vallani adigithe kuda cheating eh! 😂
+        </p>
+
+        <div class="game-card">
+            <div class="small" id="qCount">QUESTION 1 OF 3</div>
+
+            <div class="progress"><i id="bar"></i></div>
+
+            <h3 id="question" style="font-family:'Playfair Display';font-size:1.55rem">
+                What makes a room brighter without switching on a light?
+            </h3>
+
+            <p class="small" id="hint">Hint: You share it with everyone around you.</p>
+
+            <div class="options" id="options"></div>
+
+            <p id="feedback" class="small" aria-live="polite"></p>
+
+            <button id="nextQ" class="btn hidden" onclick="nextQuestion()">
+                Next clue →
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 7 -->
+
+<section class="slide" id="s6">
+    <div class="content">
+        <div class="eyebrow">Unlocked with love</div>
+
+        <div class="final-heart">💗</div>
+
+        <h1 class="gradient">Shanthi, this one's for you</h1>
+
+        <div class="game-card">
+            <p class="quote">
+                “Shanthi… ❤️ Nuvvu maa family lo just oka person kaadhu,
+                maa memories lo chala special part. Nee navvu intlo
+                happiness ni double chesthundhi… sometimes nee cute drama
+                tho patience ni test chesthav anuko, adhi vere matter! 😂
+                Eppudu ilage navvuthu, happy ga, nee dreams anni achieve
+                chesthu undali. Life lo neeku kavalsina happiness, health,
+                success anni ravali. Whatever happens, remember — I'm
+                always there for you. Love you loads, Shanthi! ❤️”
+            </p>
+
+            <p class="small">
+                Nee sibling nunchi unlimited love… and konchem unlimited teasing kuda! 😂💕
+            </p>
+        </div>
+
+        <button class="btn" onclick="go(7);launchFireworks();makeConfetti(100)">
+            Celebrate again 🎆
+        </button>
+    </div>
+</section>
+
+<!-- SLIDE 8 -->
+
+<section class="slide" id="s7">
+    <div class="content">
+        <div class="eyebrow">This is your day</div>
+
+        <h1 class="gradient">Keep shining, Shanthi!</h1>
+
+        <div style="font-size:4rem">🌸 🎂 🦋</div>
+
+        <p>Nee life lo prathi chapter beautiful ga undali… boring chapters ki entry ledu! 😄</p>
+
+        <div class="final-heart">❤️</div>
+
+        <button class="btn ghost" onclick="go(0)">Replay the surprise ↺</button>
+    </div>
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+
+<div class="nav">
+    <button class="btn ghost" style="padding:9px 15px" onclick="prev()">←</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn ghost" style="padding:9px 15px" onclick="next()">→</button>
+</div>
+
+<script>
+
+/* BACKGROUND VIDEO PLAYLIST - 2X SPEED */
+
+const backgroundVideos = [
+    "https://www.shutterstock.com/shutterstock/videos/3958923803/preview/stock-footage-amazing-real-beautiful-colorful-fireworks-background-on-celebration-night-event-for-happy-new-year.webm",
+
+    "https://www.shutterstock.com/shutterstock/videos/3963603193/preview/stock-footage-falling-colorful-confetti-particles-and-beautiful-glowing-bokeh-colorful-abstract-background-for.webm",
+
+    "https://www.shutterstock.com/shutterstock/videos/3921396431/preview/stock-footage-goden-new-year-and-christmas-ornaments-background-fir-d-branches-snowflakes-and-balls-red-hanging.webm",
+
+    "https://www.shutterstock.com/shutterstock/videos/3890245543/preview/stock-footage-glowing-golden-sparkling-fireworks-border-frame-sparkling-golden-elegant-festive-for-celebration.webm"
+];
+
+const backgroundPlayer = document.getElementById("birthdayBackground");
+
+let backgroundIndex = 0;
+let failedVideos = new Set();
+
+function playBackgroundVideo(index) {
+    backgroundIndex = index;
+
+    backgroundPlayer.pause();
+    backgroundPlayer.src = backgroundVideos[index];
+    backgroundPlayer.load();
+
+    backgroundPlayer.playbackRate = 2;
+    backgroundPlayer.defaultPlaybackRate = 2;
+
+    backgroundPlayer.play().then(() => {
+        backgroundPlayer.playbackRate = 2;
+    }).catch(error => {
+        console.log("Background video could not play:", error);
+    });
+}
+
+backgroundPlayer.addEventListener("ratechange", () => {
+    if (backgroundPlayer.playbackRate !== 2) {
+        backgroundPlayer.playbackRate = 2;
+    }
+});
+
+backgroundPlayer.addEventListener("ended", () => {
+    failedVideos.clear();
+    const nextIndex = (backgroundIndex + 1) % backgroundVideos.length;
+    playBackgroundVideo(nextIndex);
+});
+
+backgroundPlayer.addEventListener("error", () => {
+    console.log("Video unavailable:", backgroundVideos[backgroundIndex]);
+
+    failedVideos.add(backgroundIndex);
+
+    if (failedVideos.size >= backgroundVideos.length) {
+        console.log("All background video sources are unavailable.");
+        return;
+    }
+
+    let nextIndex = (backgroundIndex + 1) % backgroundVideos.length;
+
+    while (failedVideos.has(nextIndex)) {
+        nextIndex = (nextIndex + 1) % backgroundVideos.length;
+    }
+
+    setTimeout(() => playBackgroundVideo(nextIndex), 1000);
+});
+
+playBackgroundVideo(0);
+
+
+/* SLIDE NAVIGATION */
+
+const TOTAL = 8;
+let current = 0;
+let countTimer = null;
+let q = 0;
+let transitionBusy = false;
+
+const slides = document.querySelectorAll('.slide');
+const curtains = document.getElementById('stageCurtains');
+
+document.getElementById('dots').innerHTML =
+    Array.from({length:TOTAL},(_,i)=>
+        `<span class="dot ${i===0?'on':''}"></span>`
+    ).join('');
+
+function updateDots() {
+    document.querySelectorAll('.dot').forEach((dot,i)=>{
+        dot.classList.toggle('on',i===current);
+    });
+}
+
+function go(n) {
+    n = Math.max(0,Math.min(TOTAL-1,n));
+
+    if(n===current || transitionBusy) return;
+
+    transitionBusy = true;
+
+    const oldSlide = slides[current];
+
+    oldSlide.classList.add('leaving');
+    curtains.classList.add('closed');
+
+    setTimeout(()=>{
+        oldSlide.classList.remove('active','leaving');
+
+        current = n;
+
+        const newSlide = slides[current];
+        newSlide.scrollTop = 0;
+        newSlide.classList.add('active');
+
+        updateDots();
+
+        if(current !== 4) {
+            const video = document.querySelector('.gallery-video');
+            if(video) video.pause();
+        }
+
+        setTimeout(()=>{
+            curtains.classList.remove('closed');
+            transitionBusy = false;
+            createCinematicParticles();
+        },150);
+
+    },850);
+}
+
+function next() {
+    if(current<TOTAL-1) go(current+1);
+}
+
+function prev() {
+    if(current>0) go(current-1);
+}
+
+
+/* GIFT OPENING + COUNTDOWN */
+
+function beginCountdown() {
+    if(transitionBusy || current !== 0) return;
+
+    const gift = document.getElementById('giftScene');
+    const startButton = document.getElementById('startButton');
+
+    startButton.disabled = true;
+    gift.classList.add('opening');
+
+    // First open the gift box
+    setTimeout(() => {
+
+        go(1);
+
+        let n = 5;
+        document.getElementById('count').textContent = n;
+
+        clearInterval(countTimer);
+
+        countTimer = setInterval(() => {
+            n--;
+
+            if(n > 0) {
+                document.getElementById('count').textContent = n;
+            } else {
+                clearInterval(countTimer);
+
+                go(2);
+
+                setTimeout(() => {
+                    launchFireworks();
+                    makeConfetti(120);
+                },1200);
+            }
+
+        },1000);
+
+    },750);
+}
+
+
+/* QUIZ */
+
+const questions = [
+    {
+        q:"What makes a room brighter without switching on a light?",
+        hint:"Hint: You share it with everyone around you.",
+        a:["A pillow","A smile","A shoe","A spoon"],
+        correct:1
+    },
+    {
+        q:"Which quality makes people feel safe and loved around you?",
+        hint:"Hint: It comes straight from the heart.",
+        a:["Loud music","A fast car","Kindness","A new phone"],
+        correct:2
+    },
+    {
+        q:"What should you never stop doing, no matter how old you get?",
+        hint:"Hint: It helps you reach your dreams.",
+        a:["Worrying all day","Giving up","Hiding your talent","Believing in yourself"],
+        correct:3
+    }
+];
+
+function renderQ() {
+    let x = questions[q];
+
+    document.getElementById('qCount').textContent = `QUESTION ${q+1} OF 3`;
+    document.getElementById('bar').style.width = `${q/3*100}%`;
+    document.getElementById('question').textContent = x.q;
+    document.getElementById('hint').textContent = x.hint;
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('nextQ').classList.add('hidden');
+
+    document.getElementById('options').innerHTML =
+        x.a.map((a,i)=>
+            `<button class="option" onclick="answer(${i},this)">${a}</button>`
+        ).join('');
+}
+
+function answer(i,el) {
+    let x = questions[q];
+
+    if(i === x.correct) {
+        document.querySelectorAll('.option').forEach(b=>{
+            b.disabled = true;
+        });
+
+        el.classList.add('correct');
+
+        document.getElementById('feedback').textContent =
+            'Correct! You know the secret ingredient of a beautiful heart. ✨';
+
+        document.getElementById('bar').style.width = `${(q+1)/3*100}%`;
+
+        document.getElementById('nextQ').textContent =
+            q===2 ? 'Unlock my message 💌' : 'Next clue →';
+
+        document.getElementById('nextQ').classList.remove('hidden');
+
+    } else {
+        el.classList.add('wrong');
+
+        document.getElementById('feedback').textContent =
+            'Not quite! Read the hint and try once more 💕';
+
+        setTimeout(()=>el.classList.remove('wrong'),350);
+    }
+}
+
+function nextQuestion() {
+    if(q<2) {
+        q++;
+        renderQ();
+    } else {
+        go(6);
+
+        setTimeout(()=>{
+            launchFireworks();
+            makeConfetti(70);
+        },1200);
+    }
+}
+
+renderQ();
+
+
+/* STARFIELD */
+
+const sc = document.getElementById('starfield');
+const sx = sc.getContext('2d');
+
+let stars = [];
+
+function resize() {
+    sc.width = window.innerWidth;
+    sc.height = window.innerHeight;
+
+    stars = Array.from({length:120},()=>({
+        x:Math.random()*sc.width,
+        y:Math.random()*sc.height,
+        r:Math.random()*1.6+.3,
+        a:Math.random(),
+        v:Math.random()*.012+.003
+    }));
+}
+
+function drawStars() {
+    sx.clearRect(0,0,sc.width,sc.height);
+
+    stars.forEach(s=>{
+        s.a += s.v;
+        sx.globalAlpha = .35+Math.abs(Math.sin(s.a))*.65;
+        sx.fillStyle = '#fff2ce';
+        sx.beginPath();
+        sx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        sx.fill();
+    });
+
+    sx.globalAlpha = 1;
+    requestAnimationFrame(drawStars);
+}
+
+window.addEventListener('resize',resize);
+resize();
+drawStars();
+
+
+/* FIREWORKS */
+
+const fc = document.getElementById('fireworks');
+const fx = fc.getContext('2d');
+
+let sparks = [];
+
+function fitFire() {
+    fc.width = window.innerWidth;
+    fc.height = window.innerHeight;
+}
+
+window.addEventListener('resize',fitFire);
+fitFire();
+
+function burst(x,y) {
+    const colors = ['#ffd477','#ff6fae','#9be7ff','#d6a5ff','#fff5d6'];
+
+    for(let i=0;i<90;i++) {
+        let a = Math.random()*Math.PI*2;
+        let s = Math.random()*5+1;
+
+        sparks.push({
+            x,y,
+            vx:Math.cos(a)*s,
+            vy:Math.sin(a)*s,
+            life:1,
+            decay:Math.random()*.014+.009,
+            r:Math.random()*2.5+1,
+            c:colors[Math.floor(Math.random()*colors.length)]
+        });
+    }
+}
+
+function launchFireworks() {
+    for(let i=0;i<8;i++) {
+        setTimeout(()=>{
+            burst(
+                Math.random()*fc.width,
+                Math.random()*fc.height*.58+30
+            );
+        },i*220);
+    }
+}
+
+function animateFire() {
+    fx.clearRect(0,0,fc.width,fc.height);
+
+    sparks = sparks.filter(p=>p.life>0);
+
+    sparks.forEach(p=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .045;
+        p.vx *= .99;
+        p.life -= p.decay;
+
+        fx.globalAlpha = Math.max(0,p.life);
+        fx.fillStyle = p.c;
+        fx.shadowBlur = 10;
+        fx.shadowColor = p.c;
+
+        fx.beginPath();
+        fx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        fx.fill();
+    });
+
+    fx.globalAlpha = 1;
+    fx.shadowBlur = 0;
+
+    requestAnimationFrame(animateFire);
+}
+
+animateFire();
+
+
+/* CINEMATIC FLOATING PARTICLES */
+
+function createCinematicParticles() {
+    const symbols = ['✨','⭐','💫','🌸','💕'];
+
+    for(let i=0;i<18;i++) {
+        const particle = document.createElement('div');
+
+        particle.className = 'cinematic-particle';
+        particle.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+
+        particle.style.left = Math.random()*100+'vw';
+        particle.style.fontSize = (Math.random()*15+12)+'px';
+        particle.style.animationDuration = (Math.random()*3+3)+'s';
+
+        document.body.appendChild(particle);
+
+        setTimeout(()=>particle.remove(),6500);
+    }
+}
+
+
+/* CONFETTI */
+
+function makeConfetti(amount=80) {
+    const colors = ['#ff7eb6','#ffd477','#c5a7ff','#fff4e8','#9be7ff'];
+
+    for(let i=0;i<amount;i++) {
+        const piece = document.createElement('div');
+
+        piece.className = 'confetti';
+        piece.style.left = Math.random()*100+'vw';
+        piece.style.width = (Math.random()*8+5)+'px';
+        piece.style.height = (Math.random()*12+7)+'px';
+
+        piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+        piece.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
+        piece.style.animationDuration = (Math.random()*3+3)+'s';
+        piece.style.animationDelay = Math.random()*1.5+'s';
+
+        document.body.appendChild(piece);
+
+        setTimeout(()=>piece.remove(),7000);
+    }
+}
+
+
+/* LOAD PHOTOS */
+
+const photoNames = ['photo1.jpg','photo2.jpg','photo3.jpg'];
+const grid = document.getElementById('photoGrid');
+
+photoNames.forEach((name,i)=>{
+    const img = new Image();
+
+    img.src = 'assets/'+name;
+    img.alt = 'Shanthi memory '+(i+1);
+
+    img.onload = ()=>{
+        const cell = grid.children[i];
+        cell.innerHTML = '';
+        cell.appendChild(img);
+    };
+
+    img.onerror = ()=>{
+        console.error('Photo not found: assets/'+name);
+    };
+});
+
+
+/* LOAD GALLERY VIDEO */
+
+const vid = document.createElement('video');
+
+vid.src = 'assets/video.mp4';
+vid.controls = true;
+vid.playsInline = true;
+vid.preload = 'metadata';
+vid.className = 'gallery-video';
+
+vid.onerror = ()=>{
+    document.getElementById('videoHolder').innerHTML =
+        '<p>Video load avvaledu. assets/video.mp4 file check cheyyi.</p>';
+};
+
+vid.onloadeddata = ()=>{
+    document.getElementById('videoHolder').innerHTML = '';
+    document.getElementById('videoHolder').appendChild(vid);
+};
+
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener('keydown',e=>{
+    if(e.key === 'ArrowRight') next();
+    if(e.key === 'ArrowLeft') prev();
+});
+
+</script>
+</body>
+</html>

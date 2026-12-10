@@ -1,0 +1,18 @@
+HAPPY BIRTHDAY SHANTHI — QUICK SETUP
+
+1. Extract sister_birthday_website.zip.
+2. Open index.html in Chrome (or right-click > Open with > Chrome).
+3. The countdown starts automatically when the page opens.
+4. Add your own photos inside the assets folder using these exact names:
+      photo1.jpg
+      photo2.jpg
+      photo3.jpg
+   More photos can be added by asking for extra gallery slots or editing the HTML.
+5. Add your video inside assets and name it:
+      video1.mp4
+6. If your files are PNG, convert them to JPG or change the filenames in index.html.
+7. To change the final message or quiz clues, open index.html in VS Code and search for
+   the text you want to edit.
+
+TIP: Keep index.html and the assets folder together. Do not move the photos outside assets.
+You can preview the website offline; internet is only needed for the optional Google Fonts.
